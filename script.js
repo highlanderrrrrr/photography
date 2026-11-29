@@ -259,14 +259,19 @@ function route() {
     if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
 
-  if (view === 'album') voteActivate('album-' + album.id, 'collection'); else voteActivate(null);
-  voteBanner(albumStrips, view === 'album');
+  // Work page = its own poll (set "home", 2026-11-29), separate from collections and outings.
+  if (view === 'album') voteActivate('album-' + album.id, 'collection');
+  else if (view === 'work') voteActivate('home', 'page');
+  else voteActivate(null);
+  voteBanner(view === 'work' ? homeStrips : albumStrips, view === 'album' || view === 'work');
 
   if (view === 'work') {
     document.title = 'Lee Sagi — Photography';
     const allHome = homepage.concat(homepage2);
     if (!homeStrips.childElementCount) buildStrips(homeStrips, homepage, allHome, 0);
     if (homepage2.length && !homeStrips2.childElementCount) buildStrips(homeStrips2, homepage2, allHome, homepage.length);
+    [homeStrips, homeStrips2].forEach((s) => Array.from(s.children).forEach((t) => voteDecorate(t, t.photo)));
+    voteRefresh();
     layoutStrips(homeStrips);
     layoutStrips(homeStrips2);
   } else if (view === 'collections') {
@@ -494,12 +499,40 @@ function openLightbox(list, index) {
   lightbox.hidden = false;
   document.body.style.overflow = 'hidden';
   voteRefresh();
+  lbHistoryPush();
 }
 
 function closeLightbox() {
   lightbox.hidden = true;
   clearTimeout(uiTimer);
   document.body.style.overflow = '';
+  lbHistoryDrop();
+}
+
+// Back button closes the viewer (2026-11-29). Opening a photo adds one entry to the
+// browser history (same address); Back (or the phone's back gesture) removes it and
+// closes the viewer, leaving the page where it was. Arrows and swipes add nothing, so
+// one Back always closes. The X and Esc take the entry back out, so a later Back
+// goes to the previous page as before.
+let lbInHistory = false;
+function lbHistoryPush() {
+  if (lbInHistory) return;
+  try { history.pushState({ lb: 1 }, '', location.href); lbInHistory = true; } catch (e) { /* history blocked */ }
+}
+function lbHistoryDrop() {
+  if (!lbInHistory) return;
+  lbInHistory = false;
+  if (history.state && history.state.lb) history.back();
+}
+window.addEventListener('popstate', () => {
+  if (!lbInHistory) return;
+  lbInHistory = false;          // the entry is already gone
+  if (!lightbox.hidden) closeLightbox();
+});
+// Page reloaded (or came back) while its viewer entry was still in the history: the viewer
+// is closed now, so turn that entry back into a plain one.
+if (history.state && history.state.lb && lightbox.hidden) {
+  try { history.replaceState(null, '', location.href); } catch (e) { /* ignore */ }
 }
 
 // GoatCounter: log each photo shown in the lightbox as an event
@@ -593,7 +626,8 @@ lightbox.addEventListener('touchend', (e) => {
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // ---------- Pick your top 3 (2026-11-29) ----------
-// Each outing and each collection is its own poll: a visitor can pick up to 3 photos per page.
+// Each outing, each collection and the Work page (set "home", added 2026-11-29) is its own poll:
+// a visitor can pick up to 3 photos per page, and a pick on one page doesn't show on another.
 // Picks are kept in this browser (localStorage) and sent to the photo-votes Worker on Cloudflare.
 // Totals are private: https://photo-votes.btbw666.workers.dev/stats (password).
 // Hearts: viewer = always (stays when the controls fade); tiles = hover heart on a laptop,
@@ -631,7 +665,7 @@ function votePicks() { const d = voteLoad(); return voteSet ? (d.sets[voteSet] |
 function voteSetPicks(list) { const d = voteLoad(); d.sets[voteSet] = list; voteSave(); }
 function voteId(photo) { return photo && photo.key ? photo.key.split('/').pop() : ''; }
 
-// Switch the current poll (null = no hearts, e.g. the homepage).
+// Switch the current poll (null = no hearts, e.g. Collections list, About, Contact).
 function voteActivate(set, kind) {
   voteSet = set;
   voteKind = kind || '';
@@ -701,10 +735,13 @@ function voteRevert(set, before) {
   voteRefresh();
 }
 
+// "in this outing", "in this collection", or "on this page" (Work page)
+function voteWhere() { return voteKind === 'page' || !voteKind ? 'on this page' : 'in this ' + voteKind; }
+
 function voteLimitMessage() {
-  const k = voteKind || 'page';
-  voteToast('You’ve picked ' + VOTE_MAX + ' in this ' + k + '. ' +
-    voteVerb.charAt(0).toUpperCase() + voteVerb.slice(1) + ' a filled heart to swap, or pick ' + VOTE_MAX + ' more in another ' + k + '.');
+  const more = voteKind === 'page' || !voteKind ? 'in any outing or collection' : 'in another ' + voteKind;
+  voteToast('You’ve picked ' + VOTE_MAX + ' ' + voteWhere() + '. ' +
+    voteVerb.charAt(0).toUpperCase() + voteVerb.slice(1) + ' a filled heart to swap, or pick ' + VOTE_MAX + ' more ' + more + '.');
 }
 
 let voteToastTimer;
@@ -761,7 +798,7 @@ function voteBanner(where, show) {
     el.querySelector('button').addEventListener('click', () => { el.hidden = true; el.dataset.closed = '1'; });
   }
   if (el.dataset.closed) return;
-  el.querySelector('span').innerHTML = 'Pick your top ' + VOTE_MAX + ' in this ' + voteKind +
+  el.querySelector('span').innerHTML = 'Pick your top ' + VOTE_MAX + ' ' + voteWhere() +
     ': open a photo and ' + voteVerb + ' <span class="vb-heart">' + HEART_SVG + '</span>';
   if (el.parentNode !== where.parentNode || el.nextSibling !== where) where.parentNode.insertBefore(el, where);
   el.hidden = false;
