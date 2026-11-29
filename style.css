@@ -368,3 +368,72 @@ main a:focus-visible, button:focus-visible, .tile:focus-visible {
 
 /* Second homepage section (homepage2 in albums.json) */
 .home-label { margin: 72px 0 18px; font-family: var(--sans); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- Pick your top 3 (2026-11-29) ---------- */
+/* Tile hearts: laptop = outline appears on hover and can be clicked; phones = only picked hearts show, not tappable. */
+.tile.has-vote { position: relative; }
+.vote-heart {
+  position: absolute; top: 8px; right: 8px; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+.vote-heart svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); }
+.vote-heart.picked { opacity: 1; }
+.vote-heart.picked svg { fill: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .vote-heart { pointer-events: auto; cursor: pointer; }
+  .tile:hover .vote-heart { opacity: 1; }
+  .vote-heart:hover { background: rgba(0, 0, 0, 0.6); }
+}
+
+/* Viewer heart: bottom right, always visible (does not fade with the caption and arrows). */
+.lb-vote {
+  position: absolute; z-index: 4;
+  right: max(0.9rem, env(safe-area-inset-right, 0px));
+  bottom: max(0.9rem, env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.lb-heart {
+  display: flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4); cursor: pointer;
+}
+.lb-heart svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linejoin: round; transition: fill 0.15s ease; }
+.lb-heart.picked svg { fill: #fff; }
+.lb-heart:hover { background: rgba(0, 0, 0, 0.65); }
+.lb-vote-count { font-family: var(--sans); font-size: 11px; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.75); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+.lightbox.lb-ui-hidden .lb-heart { cursor: pointer; }
+/* keep the caption clear of the heart */
+.lightbox:has(.lb-vote:not([hidden])) .lb-meta-box { padding-left: 5.5rem; padding-right: 5.5rem; }
+
+/* Message (e.g. the 3-pick limit) */
+.vote-toast {
+  position: fixed; z-index: 200; left: 50%; bottom: 96px; transform: translate(-50%, 12px);
+  width: max-content; max-width: min(92vw, 520px);
+  padding: 12px 18px; border-radius: 10px;
+  background: rgba(20, 20, 20, 0.96); border: 1px solid var(--line); color: #fff;
+  font-family: var(--sans); font-size: 14px; line-height: 1.45; text-align: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.vote-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Banner for links with ?vote */
+.vote-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin: 0 0 22px; padding: 12px 16px;
+  border: 1px solid var(--line); border-radius: 8px;
+  font-family: var(--sans); font-size: 14px; color: rgba(255, 255, 255, 0.9);
+}
+.vote-banner .vb-heart svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 2; vertical-align: -2px; }
+.vote-banner button { background: none; border: 0; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.vote-banner button:hover { color: #fff; }
+
+@media (max-width: 700px) {
+  .vote-heart { top: 6px; right: 6px; width: 32px; height: 32px; }
+  .vote-heart svg { width: 17px; height: 17px; }
+  .lightbox:has(.lb-vote:not([hidden])) .lb-meta-box { padding-left: 4.5rem; padding-right: 4.5rem; }
+  .vote-toast { bottom: 110px; font-size: 13px; }
+}

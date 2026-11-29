@@ -113,6 +113,7 @@ function initOuting() {
   }
   const mapEl = document.getElementById('outing-map');
   if (mapEl) buildOutingMap(mapEl, photos);
+  setTimeout(() => voteInitOuting(photos), 0); // after the voting code below has loaded
 }
 
 // Rows of three that fill the width; a row of one or two keeps the same height and sits centered.
@@ -258,6 +259,9 @@ function route() {
     if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
 
+  if (view === 'album') voteActivate('album-' + album.id, 'collection'); else voteActivate(null);
+  voteBanner(albumStrips, view === 'album');
+
   if (view === 'work') {
     document.title = 'Lee Sagi — Photography';
     const allHome = homepage.concat(homepage2);
@@ -275,6 +279,8 @@ function route() {
     if (albumStrips.dataset.album !== album.id) {
       albumStrips.dataset.album = album.id;
       buildStrips(albumStrips, album.photos);
+      Array.from(albumStrips.children).forEach((t) => voteDecorate(t, t.photo));
+      voteRefresh();
     }
     layoutStrips(albumStrips);
   } else {
@@ -487,6 +493,7 @@ function openLightbox(list, index) {
   showCurrent();
   lightbox.hidden = false;
   document.body.style.overflow = 'hidden';
+  voteRefresh();
 }
 
 function closeLightbox() {
@@ -516,6 +523,7 @@ async function showCurrent() {
   setSource(lbImage, [photo.file, photo.large]);
   lbCaption.textContent = photo.caption || '';
   lbExif.textContent = '';
+  voteRefresh();
   const outing = photoOutings[photo.key];
   if (lbOuting) {
     lbOuting.hidden = !outing;
@@ -583,3 +591,191 @@ lightbox.addEventListener('touchend', (e) => {
 }, { passive: true });
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// ---------- Pick your top 3 (2026-11-29) ----------
+// Each outing and each collection is its own poll: a visitor can pick up to 3 photos per page.
+// Picks are kept in this browser (localStorage) and sent to the photo-votes Worker on Cloudflare.
+// Totals are private: https://photo-votes.btbw666.workers.dev/stats (password).
+// Hearts: viewer = always (stays when the controls fade); tiles = hover heart on a laptop,
+// filled heart only (not tappable) on phones. Links with ?vote also show a short banner.
+
+const VOTE_API = 'https://photo-votes.btbw666.workers.dev';
+const VOTE_MAX = 3;
+const VOTE_KEY = 'leesagi-votes';
+const voteHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const voteVerb = voteHover ? 'click' : 'tap';
+const voteParam = new URLSearchParams(location.search).has('vote');
+const HEART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+
+let voteSet = null;      // e.g. "album-the-streets" or "outing-rockridge-college-avenue-midday"
+let voteKind = '';       // "collection" or "outing" (used in the messages)
+let votePending = 0;
+let voteMemory = null;   // used when localStorage is blocked
+
+function voteLoad() {
+  if (voteMemory) return voteMemory;
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(VOTE_KEY) || 'null'); } catch (e) { /* blocked */ }
+  if (!data || typeof data !== 'object') data = {};
+  if (typeof data.browser !== 'string' || !/^[A-Za-z0-9-]{8,64}$/.test(data.browser)) {
+    data.browser = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+      : 'b-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+  }
+  if (!data.sets || typeof data.sets !== 'object') data.sets = {};
+  voteMemory = data;
+  voteSave();
+  return data;
+}
+function voteSave() { try { localStorage.setItem(VOTE_KEY, JSON.stringify(voteMemory)); } catch (e) { /* keep in memory */ } }
+function votePicks() { const d = voteLoad(); return voteSet ? (d.sets[voteSet] || []) : []; }
+function voteSetPicks(list) { const d = voteLoad(); d.sets[voteSet] = list; voteSave(); }
+function voteId(photo) { return photo && photo.key ? photo.key.split('/').pop() : ''; }
+
+// Switch the current poll (null = no hearts, e.g. the homepage).
+function voteActivate(set, kind) {
+  voteSet = set;
+  voteKind = kind || '';
+  document.body.classList.toggle('vote-on', !!set);
+  voteRefresh();
+  if (!set) return;
+  // The Worker is the source of truth; it fixes this browser's list if the two drifted.
+  const asked = set;
+  fetch(VOTE_API + '/mine?set=' + encodeURIComponent(set) + '&browser=' + encodeURIComponent(voteLoad().browser))
+    .then((r) => (r.ok ? r.json() : null))
+    .then((res) => {
+      if (!res || !Array.isArray(res.picks) || voteSet !== asked || votePending) return;
+      voteSetPicks(res.picks.slice(0, VOTE_MAX));
+      voteRefresh();
+    })
+    .catch(() => {});
+}
+
+// Add a heart to a photo tile (album rows, outing sections, outing cover).
+function voteDecorate(tile, photo) {
+  if (!tile || !photo || tile.querySelector('.vote-heart')) return;
+  const id = voteId(photo);
+  if (!id) return;
+  const heart = document.createElement('span');
+  heart.className = 'vote-heart';
+  heart.dataset.photo = id;
+  heart.innerHTML = HEART_SVG;
+  heart.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!voteHover) return; // phones pick in the viewer
+    voteToggle(photo);
+  });
+  tile.classList.add('has-vote');
+  tile.appendChild(heart);
+}
+
+function voteToggle(photo) {
+  if (!voteSet) return;
+  const id = voteId(photo);
+  const picks = votePicks();
+  const picked = !picks.includes(id);
+  if (picked && picks.length >= VOTE_MAX) { voteLimitMessage(); return; }
+  const before = picks.slice();
+  voteSetPicks(picked ? picks.concat(id) : picks.filter((p) => p !== id));
+  voteRefresh();
+  const set = voteSet;
+  votePending++;
+  fetch(VOTE_API + '/pick', {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify({ set, photo: id, browser: voteLoad().browser, picked })
+  })
+    .then((r) => {
+      if (r.ok) return;
+      voteRevert(set, before);
+      if (r.status === 409) voteLimitMessage(); else voteToast('Couldn’t save your pick. Please try again.');
+    })
+    .catch(() => { voteRevert(set, before); voteToast('Couldn’t save your pick. Check your connection and try again.'); })
+    .finally(() => { votePending--; });
+}
+
+function voteRevert(set, before) {
+  const d = voteLoad();
+  d.sets[set] = before;
+  voteSave();
+  voteRefresh();
+}
+
+function voteLimitMessage() {
+  const k = voteKind || 'page';
+  voteToast('You’ve picked ' + VOTE_MAX + ' in this ' + k + '. ' +
+    voteVerb.charAt(0).toUpperCase() + voteVerb.slice(1) + ' a filled heart to swap, or pick ' + VOTE_MAX + ' more in another ' + k + '.');
+}
+
+let voteToastTimer;
+function voteToast(text) {
+  let el = document.getElementById('vote-toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'vote-toast';
+    el.className = 'vote-toast';
+    el.setAttribute('role', 'status');
+    document.body.appendChild(el);
+  }
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(voteToastTimer);
+  voteToastTimer = setTimeout(() => el.classList.remove('show'), 4500);
+}
+
+// Viewer heart: bottom right, stays visible when the caption and arrows fade.
+const lbVote = document.createElement('div');
+lbVote.className = 'lb-vote';
+lbVote.hidden = true;
+lbVote.innerHTML = '<button type="button" class="lb-heart" aria-pressed="false" aria-label="Pick this photo">' + HEART_SVG + '</button><span class="lb-vote-count"></span>';
+lightbox.appendChild(lbVote);
+const lbHeart = lbVote.querySelector('.lb-heart');
+const lbVoteCount = lbVote.querySelector('.lb-vote-count');
+lbVote.addEventListener('click', (e) => e.stopPropagation());
+lbHeart.addEventListener('click', () => { const p = currentList[currentIndex]; if (p) voteToggle(p); });
+
+function voteRefresh() {
+  const picks = votePicks();
+  document.querySelectorAll('.vote-heart').forEach((h) => h.classList.toggle('picked', picks.includes(h.dataset.photo)));
+  const photo = currentList[currentIndex];
+  const show = !!voteSet && !lightbox.hidden && !!photo;
+  lbVote.hidden = !show;
+  if (show) {
+    const on = picks.includes(voteId(photo));
+    lbHeart.classList.toggle('picked', on);
+    lbHeart.setAttribute('aria-pressed', on ? 'true' : 'false');
+    lbHeart.setAttribute('aria-label', on ? 'Remove from your picks' : 'Pick this photo');
+    lbVoteCount.textContent = picks.length + ' of ' + VOTE_MAX;
+  }
+}
+
+// Banner for links from social posts (?vote).
+function voteBanner(where, show) {
+  let el = document.getElementById('vote-banner');
+  if (!show || !voteParam) { if (el) el.hidden = true; return; }
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'vote-banner';
+    el.className = 'vote-banner';
+    el.innerHTML = '<span></span><button type="button" aria-label="Close">&times;</button>';
+    el.querySelector('button').addEventListener('click', () => { el.hidden = true; el.dataset.closed = '1'; });
+  }
+  if (el.dataset.closed) return;
+  el.querySelector('span').innerHTML = 'Pick your top ' + VOTE_MAX + ' in this ' + voteKind +
+    ': open a photo and ' + voteVerb + ' <span class="vb-heart">' + HEART_SVG + '</span>';
+  if (el.parentNode !== where.parentNode || el.nextSibling !== where) where.parentNode.insertBefore(el, where);
+  el.hidden = false;
+}
+
+// Outing pages: the outing is the poll.
+function voteInitOuting(photos) {
+  const slug = location.pathname.split('/').filter(Boolean)[1] || '';
+  if (!/^[A-Za-z0-9_-]{1,90}$/.test(slug)) return;
+  voteKind = 'outing';
+  document.querySelectorAll('.sec-strip .sfig').forEach((fig) => voteDecorate(fig.querySelector('.tile'), fig.photo));
+  document.querySelectorAll('.outing-strip .tile').forEach((t) => voteDecorate(t, t.photo));
+  voteDecorate(document.querySelector('.o-cover-img'), photos[0]);
+  voteActivate('outing-' + slug, 'outing');
+  const first = document.querySelector('.o-cover') || document.querySelector('main > *');
+  if (first) voteBanner(first, true);
+}
