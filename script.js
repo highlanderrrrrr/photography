@@ -129,10 +129,16 @@ function layoutSecStrip(strip) {
   const per = W > 700 ? 3 : 1;
   for (let i = 0; i < figs.length; i += per) rows.push(figs.slice(i, i + per));
   const fullH = (W - gap * 2) / 4.5;  // height of a row of three 3:2 photos
+  let lastFullH = 0;  // Short rows match the full row above them (2026-12-02)
   rows.forEach((row) => {
     const sum = row.reduce((s, f) => s + ratio(f), 0);
     let h = (W - gap * (row.length - 1)) / sum;
-    if (per === 3 && row.length < 3) h = Math.min(h, fullH);
+    // No full row above (a short section): a lone photo is sized like a row of two of its shape,
+    // a pair like a row of three; capped at 75% of the window height, never smaller than before (2026-12-02 v3).
+    const k = row.length === 1 ? 2 : 3;
+    const ownH = Math.max(fullH, Math.min((W - gap * (k - 1)) / (k * (sum / row.length)), window.innerHeight * 0.75));
+    if (per === 3 && row.length < 3) h = Math.min(h, lastFullH || ownH);
+    else if (per === 3) lastFullH = h;
     const div = document.createElement('div');
     div.className = 'srow';
     row.forEach((f) => { f.style.width = Math.floor(ratio(f) * h) + 'px'; div.appendChild(f); });

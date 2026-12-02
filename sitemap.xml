@@ -14,6 +14,7 @@
     <image:image><image:loc>https://leesagi.com/images/the-streets/2026-11-07-out-with-the-kids-35.jpg</image:loc></image:image>
     <image:image><image:loc>https://leesagi.com/images/the-streets/2026-11-20-oakland-street-market-102.jpg</image:loc></image:image>
     <image:image><image:loc>https://leesagi.com/images/the-streets/2026-10-30-pleasenton-16_1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leesagi.com/images/the-streets/2026-11-30-oakland-middle-harbor-75.jpg</image:loc></image:image>
     <image:image><image:loc>https://leesagi.com/images/the-streets/2026-11-20-oakland-street-market-115.jpg</image:loc></image:image>
     <image:image><image:loc>https://leesagi.com/images/the-streets/2026-09-011-streets-plus-home-26.jpeg</image:loc></image:image>
     <image:image><image:loc>https://leesagi.com/images/the-streets/2026-10-26-oakland-china-town-32.jpg</image:loc></image:image>
@@ -43,7 +44,6 @@
     <image:image><image:loc>https://leesagi.com/images/the-streets/2026-11-16-alameda-outing-070.jpg</image:loc></image:image>
     <image:image><image:loc>https://leesagi.com/images/the-streets/2026-11-16-alameda-outing-098_VC01.jpg</image:loc></image:image>
     <image:image><image:loc>https://leesagi.com/images/the-streets/2026-09-011-streets-plus-home-43.jpeg</image:loc></image:image>
-    <image:image><image:loc>https://leesagi.com/images/the-streets/2026-11-16-alameda-outing-089.jpg</image:loc></image:image>
     <image:image><image:loc>https://leesagi.com/images/the-streets/2026-11-20-oakland-street-market-050.jpg</image:loc></image:image>
     <image:image><image:loc>https://leesagi.com/images/the-streets/2026-11-20-oakland-street-market-120.jpg</image:loc></image:image>
     <image:image><image:loc>https://leesagi.com/images/the-streets/2026-10-21-san-mateo-65.jpg</image:loc></image:image>
@@ -129,6 +129,21 @@
   <url>
     <loc>https://leesagi.com/outings/</loc>
     <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://leesagi.com/outings/oakland-middle-harbor-to-downtown/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <image:image><image:loc>https://leesagi.com/images/outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leesagi.com/images/outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-19.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leesagi.com/images/outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-38.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leesagi.com/images/outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-43.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leesagi.com/images/outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-48.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leesagi.com/images/outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-50.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leesagi.com/images/outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-62.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leesagi.com/images/outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-74.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leesagi.com/images/the-streets/2026-11-30-oakland-middle-harbor-75.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leesagi.com/images/outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-77.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leesagi.com/images/outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-79.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://leesagi.com/outings/rockridge-college-avenue-midday/</loc>
