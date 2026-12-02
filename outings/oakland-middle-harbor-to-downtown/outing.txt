@@ -2,18 +2,18 @@ title: Oakland - Middle Harbor to Downtown
 date: 2026-11-30
 gear: Nikon Z5 II, Nikon Z 28-75mm f/2.8
 summary: A rainy Monday morning in Oakland: port cranes at Middle Harbor, then the Cathedral of Christ the Light, Lake Merritt as the sun broke through, and the murals of Uptown.
-cover: outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-62.jpg
+cover: land-and-sky/2026-11-30-oakland-middle-harbor-62.jpg
 light: Rain and heavy overcast, breaking up late in the morning
 where: Middle Harbor Shoreline Park, Lake Merritt and Uptown, Oakland
 frames: 81
 photos:
 outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-03.jpg | Long Way Up
 outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-19.jpg | Big Ship, Small Tug
-outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-38.jpg | Waves on the Wall
+land-and-sky/2026-11-30-oakland-middle-harbor-38.jpg
 outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-43.jpg | Before the Rain
 outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-48.jpg | Wet Plaza
 outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-50.jpg | Center Aisle
-outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-62.jpg | Clearing
+land-and-sky/2026-11-30-oakland-middle-harbor-62.jpg
 outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-74.jpg | Not Looking - The painted face kept an eye on him. He kept an eye on his phone.
 the-streets/2026-11-30-oakland-middle-harbor-75.jpg
 outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-77.jpg | Double Take - A Powell's Books tote, a long way from Portland.
