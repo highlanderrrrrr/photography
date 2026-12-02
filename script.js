@@ -631,7 +631,9 @@ document.getElementById('year').textContent = new Date().getFullYear();
 // Picks are kept in this browser (localStorage) and sent to the photo-votes Worker on Cloudflare.
 // Totals are private: https://photo-votes.btbw666.workers.dev/stats (password).
 // Hearts: viewer = always (stays when the controls fade); tiles = hover heart on a laptop,
-// filled heart only (not tappable) on phones. Links with ?vote also show a short banner.
+// always-visible faint heart on phones/tablets, tappable without opening the photo (2026-12-02).
+// No "N of 3" counter (it read like a rating); the 4th pick shows a short message instead.
+// Links with ?vote also show a short banner.
 
 const VOTE_API = 'https://photo-votes.btbw666.workers.dev';
 const VOTE_MAX = 3;
@@ -696,7 +698,6 @@ function voteDecorate(tile, photo) {
   heart.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
-    if (!voteHover) return; // phones pick in the viewer
     voteToggle(photo);
   });
   tile.classList.add('has-vote');
@@ -738,10 +739,10 @@ function voteRevert(set, before) {
 // "in this outing", "in this collection", or "on this page" (Work page)
 function voteWhere() { return voteKind === 'page' || !voteKind ? 'on this page' : 'in this ' + voteKind; }
 
+// 4th pick (2026-12-02): short, same wording on every page type.
 function voteLimitMessage() {
-  const more = voteKind === 'page' || !voteKind ? 'in any outing or collection' : 'in another ' + voteKind;
-  voteToast('You’ve picked ' + VOTE_MAX + ' ' + voteWhere() + '. ' +
-    voteVerb.charAt(0).toUpperCase() + voteVerb.slice(1) + ' a filled heart to swap, or pick ' + VOTE_MAX + ' more ' + more + '.');
+  voteToast('You can pick ' + VOTE_MAX + ' favorites per page. ' +
+    voteVerb.charAt(0).toUpperCase() + voteVerb.slice(1) + ' a filled heart to swap.');
 }
 
 let voteToastTimer;
@@ -764,10 +765,9 @@ function voteToast(text) {
 const lbVote = document.createElement('div');
 lbVote.className = 'lb-vote';
 lbVote.hidden = true;
-lbVote.innerHTML = '<button type="button" class="lb-heart" aria-pressed="false" aria-label="Pick this photo">' + HEART_SVG + '</button><span class="lb-vote-count"></span>';
+lbVote.innerHTML = '<button type="button" class="lb-heart" aria-pressed="false" aria-label="Pick this photo">' + HEART_SVG + '</button>';
 lightbox.appendChild(lbVote);
 const lbHeart = lbVote.querySelector('.lb-heart');
-const lbVoteCount = lbVote.querySelector('.lb-vote-count');
 lbVote.addEventListener('click', (e) => e.stopPropagation());
 lbHeart.addEventListener('click', () => { const p = currentList[currentIndex]; if (p) voteToggle(p); });
 
@@ -782,7 +782,6 @@ function voteRefresh() {
     lbHeart.classList.toggle('picked', on);
     lbHeart.setAttribute('aria-pressed', on ? 'true' : 'false');
     lbHeart.setAttribute('aria-label', on ? 'Remove from your picks' : 'Pick this photo');
-    lbVoteCount.textContent = picks.length + ' of ' + VOTE_MAX;
   }
 }
 

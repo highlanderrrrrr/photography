@@ -388,6 +388,12 @@ main a:focus-visible, button:focus-visible, .tile:focus-visible {
   .tile:hover .vote-heart { opacity: 1; }
   .vote-heart:hover { background: rgba(0, 0, 0, 0.6); }
 }
+/* Phones/tablets (2026-12-02): faint heart always visible and tappable; invisible ring makes the tap area ~44px. */
+@media not all and (hover: hover) and (pointer: fine) {
+  .vote-heart { opacity: 0.6; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .vote-heart.picked { opacity: 1; }
+  .vote-heart::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; }
+}
 
 /* Viewer heart: bottom right, always visible (does not fade with the caption and arrows). */
 .lb-vote {
@@ -404,7 +410,6 @@ main a:focus-visible, button:focus-visible, .tile:focus-visible {
 .lb-heart svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linejoin: round; transition: fill 0.15s ease; }
 .lb-heart.picked svg { fill: #fff; }
 .lb-heart:hover { background: rgba(0, 0, 0, 0.65); }
-.lb-vote-count { font-family: var(--sans); font-size: 11px; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.75); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
 .lightbox.lb-ui-hidden .lb-heart { cursor: pointer; }
 /* keep the caption clear of the heart */
 .lightbox:has(.lb-vote:not([hidden])) .lb-meta-box { padding-left: 5.5rem; padding-right: 5.5rem; }
