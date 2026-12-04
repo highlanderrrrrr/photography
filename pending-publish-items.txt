@@ -1,0 +1,3 @@
+# Things to do with the NEXT publish. One per line: date | what | where
+# Every job script prints these before "Publish?" and stops unless you say y.
+# A job that does an item deletes its line.
