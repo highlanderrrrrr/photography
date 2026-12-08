@@ -2,12 +2,13 @@
   "title": "Faces",
   "cover": "2026-09-011-streets-plus-home-08.jpg",
   "photos": [
-    {"file": "2026-11-19-hayward-b-street-31.jpg", "w": 1367, "h": 2399, "caption": "Eyes on Me - Hood up, bag full, walking straight at the lens."},
     {"file": "2026-11-20-oakland-street-market-080.jpg", "caption": "The Nod - He didn't speak English. I showed him the photo, and he nodded.", "w": 2153, "h": 2354},
+    {"file": "2026-12-07-oakland-piedmont-15.jpg", "caption": "Hands Full", "w": 1651, "h": 2400},
     {"file": "2026-09-011-streets-plus-home-08.jpg", "caption": "Unguarded - A laugh caught before she could stop it.", "w": 1080, "h": 720},
     {"file": "2026-10-30-pleasenton-56_1.jpg", "caption": "Coffee Break", "w": 1600, "h": 2400},
     {"file": "2026-10-10-dahlia-homecoming-19.jpg", "caption": "Homecoming - Backlit, a few minutes before the dance.", "w": 1080, "h": 1006},
     {"file": "2026-11-20-oakland-street-market-057.jpg", "caption": "$799 to Guangzhou", "w": 1600, "h": 2400},
+    {"file": "2026-12-07-oakland-piedmont-30.jpg", "caption": "Lunch, Considered", "w": 2399, "h": 1749},
     {"file": "2026-11-20-oakland-street-market-062.jpg", "caption": "Straight Ahead", "w": 1600, "h": 2400},
     {"file": "2026-11-19-hayward-b-street-25.jpg", "w": 1184, "h": 1272, "caption": "Windblown - Arms crossed against the wind on B Street."},
     {"file": "2026-11-16-alameda-outing-088.jpg", "w": 2200, "h": 2400, "caption": "Mid-Sentence"},
@@ -24,7 +25,6 @@
     {"file": "DSC_2334.jpeg", "caption": "Coolest Girl - A quiet moment at dinner.", "w": 1280, "h": 854},
     {"file": "2026-11-20-oakland-street-market-083.jpg", "caption": "Lilac Crocs", "w": 1923, "h": 2400},
     {"file": "2026-09-06-gregory-house-15.jpeg", "caption": "No Comment - Digging for gold", "w": 2400, "h": 1600},
-    {"file": "2026-11-16-alameda-outing-075.jpg", "w": 1605, "h": 997, "caption": "Shoulder to Shoulder"},
     {"file": "2026-12-02-livermore-downtown-13.jpg", "w": 1296, "h": 1356, "caption": "Second Cup"},
     {"file": "2026-12-02-livermore-downtown-47.jpg", "w": 1793, "h": 2400, "caption": "Hard Stare"}
   ]
