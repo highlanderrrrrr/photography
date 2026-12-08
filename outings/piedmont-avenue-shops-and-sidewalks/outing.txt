@@ -2,10 +2,10 @@ title: Piedmont Avenue - Shops and Sidewalks
 date: 2026-12-07
 gear: Nikon Z5 II, Nikon Z 24-120mm f/4
 summary: A sunny Monday afternoon on Piedmont Avenue in Oakland: fall color, a few one-of-a-kind shops, and a laid-back neighborhood out for lunch.
-cover: outings/piedmont-avenue-shops-and-sidewalks/2026-12-07-oakland-piedmont-24.jpg
+cover: outings/piedmont-avenue-shops-and-sidewalks/2026-12-07-oakland-piedmont-14.jpg
 light: Clear sky, bright midday sun
 where: Piedmont Avenue, Oakland
-frames: 70
+frames: 40
 photos:
 outings/piedmont-avenue-shops-and-sidewalks/2026-12-07-oakland-piedmont-02.jpg | Lunch Run
 outings/piedmont-avenue-shops-and-sidewalks/2026-12-07-oakland-piedmont-03.jpg | Waiting on Green
