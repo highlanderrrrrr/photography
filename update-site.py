@@ -292,6 +292,7 @@ def create_outing(name, found):
     date_iso, gear = photo_facts(os.path.join(IMAGES, "outings", name), list(found))
     title = " ".join(w.capitalize() for w in name.replace("_", "-").split("-") if w)
     os.makedirs(os.path.join(ROOT, "outings", name), exist_ok=True)
+    # city: line is for the /outings/?city= filter (2026-12-16); fill in e.g. oakland, san-mateo
     with open(os.path.join(ROOT, "outings", name, "outing.txt"), "w", encoding="utf-8") as f:
         f.write(f"title: {title}\n"
                 f"date: {date_iso}\n"
@@ -300,6 +301,7 @@ def create_outing(name, found):
                 f"cover: \n"
                 f"light: \n"
                 f"where: \n"
+                f"city: \n"
                 f"frames: \n"
                 f"photos:\n"
                 f"---\n")

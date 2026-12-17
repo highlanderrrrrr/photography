@@ -5,6 +5,7 @@ summary: A sunny Monday afternoon on Piedmont Avenue in Oakland: fall color, a f
 cover: outings/piedmont-avenue-shops-and-sidewalks/2026-12-07-oakland-piedmont-14.jpg
 light: Clear sky, bright midday sun
 where: Piedmont Avenue, Oakland
+city: oakland
 frames: 40
 photos:
 outings/piedmont-avenue-shops-and-sidewalks/2026-12-07-oakland-piedmont-02.jpg | Lunch Run

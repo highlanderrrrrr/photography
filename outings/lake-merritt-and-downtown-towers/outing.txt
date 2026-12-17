@@ -5,6 +5,7 @@ summary: A clear Thursday morning at Lake Merritt, where people start their day 
 cover: outings/lake-merritt-and-downtown-towers/2026-12-10-oakland-grand-lake-32.jpg
 light: Clear sky, low morning sun
 where: Lake Merritt, Lakeshore Avenue and downtown Oakland
+city: oakland
 frames: 76
 photos:
 outings/lake-merritt-and-downtown-towers/2026-12-10-oakland-grand-lake-01.jpg | Bike Lane

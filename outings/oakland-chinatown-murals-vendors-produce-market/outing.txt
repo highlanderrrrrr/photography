@@ -5,6 +5,7 @@ summary: My first morning in Oakland Chinatown, chasing the feel of New York's C
 cover: the-streets/2026-10-26-oakland-china-town-53.jpg
 light: Low, hard sun
 where: Oakland Chinatown and the Produce District
+city: oakland
 frames: 105
 photos:
 the-streets/2026-10-26-oakland-china-town-53.jpg

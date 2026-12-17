@@ -5,6 +5,7 @@ summary: A rainy Monday morning in Oakland: port cranes at Middle Harbor, then t
 cover: land-and-sky/2026-11-30-oakland-middle-harbor-62.jpg
 light: Rain and heavy overcast, breaking up late in the morning
 where: Middle Harbor Shoreline Park, Lake Merritt and Uptown, Oakland
+city: oakland
 frames: 81
 photos:
 outings/oakland-middle-harbor-to-downtown/2026-11-30-oakland-middle-harbor-03.jpg | Long Way Up

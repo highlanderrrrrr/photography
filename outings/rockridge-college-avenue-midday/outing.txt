@@ -5,6 +5,7 @@ summary: A Tuesday midday on College Avenue in Rockridge: busy shops, shoppers w
 cover: outings/rockridge-college-avenue-midday/2026-11-24-oakland-rockridge-42.jpg
 light: Soft and overcast
 where: College Avenue in Rockridge, Oakland, and Channing Way, Berkeley
+city: oakland
 frames: 47
 photos:
 outings/rockridge-college-avenue-midday/2026-11-24-oakland-rockridge-08.jpg | Under the Station

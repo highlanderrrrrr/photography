@@ -5,6 +5,7 @@ summary: A clear Wednesday morning in downtown Livermore before the shops opened
 cover: outings/livermore-downtown-gazebos-and-elephants/2026-12-02-livermore-downtown-10.jpg
 light: Clear sky, low winter sun through the street trees
 where: Downtown Livermore
+city: livermore
 frames: 66
 photos:
 outings/livermore-downtown-gazebos-and-elephants/2026-12-02-livermore-downtown-01.jpg | Shadow Tree

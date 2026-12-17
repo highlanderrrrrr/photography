@@ -5,6 +5,7 @@ summary: My first outing with the Nikon Z5 II: a waterfront trail, Park Street a
 cover: the-streets/2026-11-16-alameda-outing-014.jpg
 light: Overcast after rain, sun breaking through
 where: Waterfront trail, Park Street, Webster Street and the USS Hornet pier, Alameda
+city: alameda
 frames: 
 photos:
 land-and-sky/2026-11-16-alameda-outing-001.jpg | After the Rain

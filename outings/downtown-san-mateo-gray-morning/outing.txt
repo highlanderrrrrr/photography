@@ -5,6 +5,7 @@ summary: An overcast Wednesday morning in downtown San Mateo with the 35mm: a ci
 cover: the-streets/2026-10-21-san-mateo-41.jpg
 light: Flat overcast
 where: Downtown San Mateo
+city: san-mateo
 frames: 135
 photos:
 the-streets/2026-10-21-san-mateo-41.jpg

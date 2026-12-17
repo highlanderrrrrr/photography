@@ -611,12 +611,37 @@ for o in outings:
     # The tiles above are plain links so the page reads without JavaScript; script.js lays them out in rows.
     write(f"outings/{o['folder']}/index.html", page)
 
+# City filter for /outings/?city=oakland (2026-12-16): shows only that city's outings; an unknown city keeps the full list.
+CITY_FILTER_JS = """
+  <script>
+  (function () {
+    var city = (new URLSearchParams(location.search).get("city") || "").trim().toLowerCase();
+    if (!city) return;
+    var rows = Array.prototype.slice.call(document.querySelectorAll(".outing-row"));
+    var hits = rows.filter(function (r) { return r.getAttribute("data-city") === city; });
+    var name = city.split("-").map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+    var note = document.querySelector(".outing-filter");
+    note.querySelector("span").textContent = name;
+    note.hidden = false;
+    if (!hits.length) {
+      // unknown city: keep the regular page, all outings, and just say so
+      note.textContent = "No " + name + " outings yet";
+      return;
+    }
+    // removed, not hidden, so the alternating left/right covers still alternate
+    rows.forEach(function (r) { if (hits.indexOf(r) < 0) r.remove(); });
+    document.title = name + " Outings | " + document.title.replace(/^Outings \\| /, "");
+  })();
+  </script>"""
+
 if outings or os.path.isdir(outings_dir):
     rows = []
     for o in outings:
         cover = o.get("cover_url", "/logo.png")
         n = len(o["photos"])
-        rows.append(f"""        <a class="outing-row" href="/outings/{o['folder']}/">
+        # city: line in outing.txt, used by /outings/?city=<name> (2026-12-16)
+        city = o["meta"].get("city", "").strip().lower()
+        rows.append(f"""        <a class="outing-row" data-city="{esc(city)}" href="/outings/{o['folder']}/">
           <img src="{esc(cover)}" alt="{esc(o.get('cover_caption', ''))}" loading="lazy">
           <div>
             <h2>{esc(o['title'])}</h2>
@@ -626,6 +651,7 @@ if outings or os.path.isdir(outings_dir):
           </div>
         </a>""")
     main = f"""      <h1 class="page-title">Outings</h1>
+      <p class="outing-date outing-filter" hidden>Showing <span></span> outings &middot; <a href="/outings/">See all outings</a></p>
       <div class="outing-list">
 {chr(10).join(rows)}
       </div>"""
@@ -635,7 +661,7 @@ if outings or os.path.isdir(outings_dir):
     first = outings[0].get("cover_url", "/logo.png") if outings else "/logo.png"
     write("outings/index.html", outing_shell(f"Outings | {NAME} Photography",
           f"Photo outings by {NAME} around the East Bay and the Peninsula: where I went, what the light did, and the photos that held up.",
-          f"{SITE}/outings/", first, ld, main, f'\n  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>'))
+          f"{SITE}/outings/", first, ld, main, f'\n  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>' + CITY_FILTER_JS))
     write("outings/outings.json", json.dumps(photo_outings, ensure_ascii=False, indent=1) + "\n")
 
 # ---------- sitemap ----------

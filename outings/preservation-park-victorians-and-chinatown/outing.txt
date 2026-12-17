@@ -5,6 +5,7 @@ summary: A Monday morning in two parts of old Oakland less than half a mile apar
 cover: outings/preservation-park-victorians-and-chinatown/2026-12-14-preservation-park-13.jpg
 light: Clear morning
 where: Preservation Park and Oakland Chinatown
+city: oakland
 frames: 56
 photos:
 outings/preservation-park-victorians-and-chinatown/2026-12-14-preservation-park-04.jpg | Picket Fence

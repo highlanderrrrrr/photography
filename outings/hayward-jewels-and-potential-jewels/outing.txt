@@ -5,6 +5,7 @@ summary: Veterans Day in Hayward: a well-kept cemetery, the Japanese Gardens ful
 cover: outings/hayward-jewels-and-potential-jewels/2026-11-11-hayward-jewels-094.jpg
 light: Clear and sunny, low autumn sun
 where: Holy Sepulchre Cemetery, Hayward Japanese Gardens, Heritage Plaza and B Street
+city: hayward
 frames: ~120
 photos:
 outings/hayward-jewels-and-potential-jewels/2026-11-11-hayward-jewels-094.jpg | Side by Side

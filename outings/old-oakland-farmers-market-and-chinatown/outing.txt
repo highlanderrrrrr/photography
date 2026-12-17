@@ -5,6 +5,7 @@ summary: Market day in Old Oakland after the rain: farm stands on 9th Street, th
 cover: the-streets/2026-11-20-oakland-street-market-036.jpg
 light: Gloomy and wet after rain, then patchy sun
 where: Old Oakland Farmers Market on 9th Street, the Chinatown sidewalks and International Boulevard, Oakland
+city: oakland
 frames: ~155
 photos:
 faces/2026-11-20-oakland-street-market-004.jpg | Five a Pound

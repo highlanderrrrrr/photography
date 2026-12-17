@@ -5,6 +5,7 @@ summary: A Friday morning on Main Street before the stores opened: a half-empty,
 cover: outings/pleasanton-main-street-before-opening/2026-10-30-pleasenton-82.jpg
 light: Overcast, blue between the clouds
 where: Main Street, downtown Pleasanton
+city: pleasanton
 frames: 134
 photos:
 outings/pleasanton-main-street-before-opening/2026-10-30-pleasenton-82.jpg | Two White Dogs - Three walkers, one pace.

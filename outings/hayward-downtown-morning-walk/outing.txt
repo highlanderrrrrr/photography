@@ -5,6 +5,7 @@ summary: A good-mood Wednesday morning around City Hall and B Street: landmarks,
 cover: the-streets/2026-11-04-hayward-downtown-089.jpg
 light: Clear and sunny, low morning sun
 where: BART, City Hall and B Street, downtown Hayward
+city: hayward
 frames: 112
 photos:
 outings/hayward-downtown-morning-walk/2026-11-04-hayward-downtown-002.jpg | Hayward BART - Where I parked, and where the morning started.
