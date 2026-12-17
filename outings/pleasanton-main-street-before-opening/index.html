@@ -126,7 +126,12 @@
   <script>
     window.goatcounter = { no_onload: true };
     window.addEventListener('load', function () {
-      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: location.pathname });
+      // On /outings/ only the city filter is added to the path, so a Facebook link counts as
+      // /outings/?city=oakland; fbclid and any other parameters are never sent (2026-12-16).
+      var path = location.pathname;
+      var city = (new URLSearchParams(location.search).get('city') || '').toLowerCase().replace(/[^a-z-]/g, '');
+      if (path === '/outings/' && city) path += '?city=' + city;
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path });
     });
   </script>
   <script data-goatcounter="https://leesagi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
