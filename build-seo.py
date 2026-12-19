@@ -42,7 +42,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 TODAY = date.today().isoformat()
 ABOUT = ("I photograph what I run into. Backcountry tracks and desert camps, the streets near home, "
          "people I know, and more. No rime or reason, just photos I like.")
-FACTS = "Based in the East Bay, California. Shoots on a Nikon D7500. Mostly black and white, street."
+FACTS = "Based in the East Bay, California. Shoots on a Nikon Z5 II. Mostly black and white, street."
 # Social links: Instagram and Threads only (2026-11-11)
 SAME_AS = [
     "https://www.instagram.com/btbw666/",
@@ -693,6 +693,13 @@ for o in outings:
     <loc>{SITE}/outings/{o['folder']}/</loc>
     <lastmod>{TODAY}</lastmod>
 {imgs}
+  </url>""")
+# Standalone pages that aren't in a menu but should be found (2026-12-18: Hayward Christmas Lights, built by build-lights.py)
+for extra in ("hayward-christmas-lights",):
+    if os.path.isfile(os.path.join(ROOT, extra, "index.html")):
+        urls.append(f"""  <url>
+    <loc>{SITE}/{extra}/</loc>
+    <lastmod>{TODAY}</lastmod>
   </url>""")
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '

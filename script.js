@@ -73,7 +73,8 @@ function initOuting() {
     caption: p.caption || '',
     ratio: p.w && p.h ? p.w / p.h : 0,
     lat: p.lat,
-    lon: p.lon
+    lon: p.lon,
+    mapUrl: p.mapUrl // set by build-lights.py: the stop's own map link, used for "View on map"
   }));
   // Older outing pages: one strip after each paragraph.
   outingStrips.forEach((strip) => {
@@ -471,6 +472,7 @@ async function getPhotoMeta(photo) {
       }
     }
   }
+  if (photo.mapUrl) map = photo.mapUrl; // Christmas lights page: the house's address, not the camera's lagging GPS
   const meta = { text, map };
   exifCache.set(photo.file, meta);
   return meta;

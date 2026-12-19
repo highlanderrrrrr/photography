@@ -1,0 +1,507 @@
+{
+ "title": "Hayward Christmas Lights: A Self-Guided Tour",
+ "stops": [
+  {
+   "file": "2026-12-18-hayward-christmas-lights-01.jpg",
+   "taken": "2026-12-18T18:22:42",
+   "label": "28044, off Skyline Dr",
+   "lat": 37.64835,
+   "lon": -122.029697,
+   "place": "pin"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-02.jpg",
+   "taken": "2026-12-18T18:29:05",
+   "lat": 37.649907,
+   "lon": -122.038558,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-03.jpg",
+   "taken": "2026-12-18T18:31:22",
+   "lat": 37.651728,
+   "lon": -122.044635,
+   "place": "gps",
+   "note": "number read, street not confirmed: 2608, Spencer Ln? (likely, not certain)"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-04.jpg",
+   "taken": "2026-12-18T18:32:55",
+   "address": "27538 Dobbel Ave",
+   "lat": 37.6534256,
+   "lon": -122.0455634,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-05.jpg",
+   "taken": "2026-12-18T18:34:11",
+   "lat": 37.653917,
+   "lon": -122.04521,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-06.jpg",
+   "taken": "2026-12-18T18:34:24",
+   "address": "2631 Spencer Ln",
+   "lat": 37.6540431,
+   "lon": -122.0448688,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-07.jpg",
+   "taken": "2026-12-18T18:35:08",
+   "address": "27349 Dobbel Ave",
+   "lat": 37.6532464,
+   "lon": -122.0467243,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-08.jpg",
+   "taken": "2026-12-18T18:36:47",
+   "address": "2525 Civic Ave",
+   "lat": 37.6539828,
+   "lon": -122.0479081,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-09.jpg",
+   "taken": "2026-12-18T18:37:04",
+   "lat": 37.655182,
+   "lon": -122.04826,
+   "place": "gps",
+   "note": "number read, street not confirmed: 2227, Chronicle Ave?"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-10.jpg",
+   "taken": "2026-12-18T18:48:21",
+   "lat": 37.657585,
+   "lon": -122.048217,
+   "place": "gps",
+   "note": "number read, street not confirmed: 1797, Tribune Ave?"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-11.jpg",
+   "taken": "2026-12-18T18:48:34",
+   "lat": 37.657585,
+   "lon": -122.048217,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-12.jpg",
+   "taken": "2026-12-18T18:50:02",
+   "address": "1780 Highland Blvd",
+   "lat": 37.6626829,
+   "lon": -122.0603671,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-13.jpg",
+   "taken": "2026-12-18T18:50:29",
+   "address": "1898 Highland Blvd",
+   "lat": 37.6622122,
+   "lon": -122.0586764,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-14.jpg",
+   "taken": "2026-12-18T18:53:29",
+   "lat": 37.6693401,
+   "lon": -122.0633949,
+   "place": "address",
+   "address": "1808 June Marie Ct",
+   "note": "Street View check 12/18: matched"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-15.jpg",
+   "taken": "2026-12-18T18:53:44",
+   "lat": 37.6695869,
+   "lon": -122.0628925,
+   "place": "address",
+   "address": "1820 June Marie Ct",
+   "note": "Street View check 12/18: number on house, matched"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-16.jpg",
+   "taken": "2026-12-18T18:56:05",
+   "address": "24529 2nd St",
+   "lat": 37.6683446,
+   "lon": -122.0680521,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-17.jpg",
+   "taken": "2026-12-18T18:56:45",
+   "address": "24315 2nd St",
+   "lat": 37.6689086,
+   "lon": -122.0702434,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-18.jpg",
+   "taken": "2026-12-18T19:01:22",
+   "lat": 37.6709225,
+   "lon": -122.0747809,
+   "place": "address",
+   "address": "1219 Acacia Dr",
+   "note": "Street View check 12/18: matched"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-19.jpg",
+   "taken": "2026-12-18T19:01:38",
+   "lat": 37.6709225,
+   "lon": -122.0747809,
+   "place": "address",
+   "address": "1219 Acacia Dr",
+   "note": "Street View check 12/18: same picket fence as 1219 Acacia"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-20.jpg",
+   "taken": "2026-12-18T19:02:12",
+   "lat": 37.6707015,
+   "lon": -122.0741678,
+   "place": "address",
+   "address": "1224 Acacia Dr",
+   "note": "Street View check 12/18: matched"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-21.jpg",
+   "taken": "2026-12-18T19:11:25",
+   "address": "Hayward City Hall, 777 B St",
+   "lat": 37.6723267,
+   "lon": -122.0836683,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-22.jpg",
+   "taken": "2026-12-18T19:12:55",
+   "lat": 37.669087,
+   "lon": -122.090975,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-23.jpg",
+   "taken": "2026-12-18T19:13:48",
+   "address": "455 B St",
+   "lat": 37.6686763,
+   "lon": -122.0920239,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-24.jpg",
+   "taken": "2026-12-18T19:14:07",
+   "address": "411 B St",
+   "lat": 37.6683202,
+   "lon": -122.0929212,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-25.jpg",
+   "taken": "2026-12-18T19:14:33",
+   "address": "393 B St",
+   "lat": 37.6682286,
+   "lon": -122.0938216,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-26.jpg",
+   "taken": "2026-12-18T19:16:58",
+   "lat": 37.666435,
+   "lon": -122.097902,
+   "place": "gps",
+   "note": "number read, street not confirmed: 318, street unknown"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-27.jpg",
+   "taken": "2026-12-18T19:18:55",
+   "lat": 37.66241,
+   "lon": -122.093785,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-28.jpg",
+   "taken": "2026-12-18T19:28:41",
+   "lat": 37.656062,
+   "lon": -122.082528,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-29.jpg",
+   "taken": "2026-12-18T19:29:18",
+   "lat": 37.656062,
+   "lon": -122.082528,
+   "place": "gps",
+   "note": "number read, street not confirmed: 191, Fuji Way?"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-30.jpg",
+   "taken": "2026-12-18T19:30:07",
+   "address": "24980 Lucien Way",
+   "lat": 37.6539625,
+   "lon": -122.0832532,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-31.jpg",
+   "taken": "2026-12-18T19:31:03",
+   "lat": 37.653612,
+   "lon": -122.083342,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-32.jpg",
+   "taken": "2026-12-18T19:31:44",
+   "lat": 37.653612,
+   "lon": -122.083342,
+   "place": "gps",
+   "note": "number read, street not confirmed: 129, Fuji Way?"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-33.jpg",
+   "taken": "2026-12-18T19:32:21",
+   "address": "24946 Silverthorne Pl",
+   "lat": 37.6541249,
+   "lon": -122.0844438,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-34.jpg",
+   "taken": "2026-12-18T19:32:52",
+   "address": "25002 Silverthorne Pl",
+   "lat": 37.6533906,
+   "lon": -122.0836678,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-35.jpg",
+   "taken": "2026-12-18T19:35:24",
+   "lat": 37.654724,
+   "lon": -122.083129,
+   "place": "pin",
+   "label": "Pleasant Way & Fuji Way",
+   "note": "Street View check 12/18: corner house, street sign in photo"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-36.jpg",
+   "taken": "2026-12-18T19:35:48",
+   "lat": 37.652208,
+   "lon": -122.083093,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-37.jpg",
+   "taken": "2026-12-18T19:36:18",
+   "address": "24977 Pleasant Way",
+   "lat": 37.6546666,
+   "lon": -122.0833587,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-39.jpg",
+   "taken": "2026-12-18T19:44:38",
+   "lat": 37.6460185,
+   "lon": -122.0910991,
+   "place": "address",
+   "address": "25746 Eldridge Ave",
+   "note": "number on house, Eldridge fits shot order"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-40.jpg",
+   "taken": "2026-12-18T19:45:13",
+   "lat": 37.6447609,
+   "lon": -122.091347,
+   "place": "address",
+   "address": "25992 Eldridge Ave",
+   "note": "curb number, across from 25991 (stop 41)"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-41.jpg",
+   "taken": "2026-12-18T19:45:43",
+   "address": "25991 Eldridge Ave",
+   "lat": 37.6447579,
+   "lon": -122.0918323,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-42.jpg",
+   "taken": "2026-12-18T19:47:18",
+   "address": "26036 Eldridge Ave",
+   "lat": 37.6442615,
+   "lon": -122.0912781,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-43.jpg",
+   "taken": "2026-12-18T19:47:53",
+   "lat": 37.644333,
+   "lon": -122.091543,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-44.jpg",
+   "taken": "2026-12-18T19:48:15",
+   "lat": 37.644333,
+   "lon": -122.091543,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-45.jpg",
+   "taken": "2026-12-18T19:49:36",
+   "address": "26251 Regal Ave",
+   "lat": 37.6432667,
+   "lon": -122.0884003,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-46.jpg",
+   "taken": "2026-12-18T19:50:09",
+   "address": "26189 Regal Ave",
+   "lat": 37.6439152,
+   "lon": -122.0879271,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-47.jpg",
+   "taken": "2026-12-18T19:50:39",
+   "address": "26105 Regal Ave",
+   "lat": 37.6448232,
+   "lon": -122.0872439,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-48.jpg",
+   "taken": "2026-12-18T19:51:43",
+   "lat": 37.644842,
+   "lon": -122.08685,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-49.jpg",
+   "taken": "2026-12-18T19:52:08",
+   "lat": 37.644842,
+   "lon": -122.08685,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-50.jpg",
+   "taken": "2026-12-18T19:53:11",
+   "lat": 37.646728,
+   "lon": -122.085537,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-51.jpg",
+   "taken": "2026-12-18T19:53:49",
+   "address": "26148 Regal Ave",
+   "lat": 37.6441931,
+   "lon": -122.0872154,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-52.jpg",
+   "taken": "2026-12-18T19:54:02",
+   "lat": 37.646728,
+   "lon": -122.085537,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-53.jpg",
+   "taken": "2026-12-18T19:54:22",
+   "address": "26196 Regal Ave",
+   "lat": 37.6436705,
+   "lon": -122.087579,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-54.jpg",
+   "taken": "2026-12-18T19:54:43",
+   "lat": 37.64377,
+   "lon": -122.087717,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-55.jpg",
+   "taken": "2026-12-18T19:55:15",
+   "lat": 37.64377,
+   "lon": -122.087717,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-56.jpg",
+   "taken": "2026-12-18T19:55:27",
+   "address": "26328 Regal Ave",
+   "lat": 37.6416839,
+   "lon": -122.0890293,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-57.jpg",
+   "taken": "2026-12-18T19:55:40",
+   "lat": 37.64377,
+   "lon": -122.087717,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-58.jpg",
+   "taken": "2026-12-18T19:56:08",
+   "address": "26366 Regal Ave",
+   "lat": 37.640919,
+   "lon": -122.0896344,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-59.jpg",
+   "taken": "2026-12-18T19:56:20",
+   "address": "26374 Regal Ave",
+   "lat": 37.6407836,
+   "lon": -122.0896928,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-60.jpg",
+   "taken": "2026-12-18T19:58:12",
+   "address": "26804 Eldridge Ave",
+   "lat": 37.637068,
+   "lon": -122.0867507,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-61.jpg",
+   "taken": "2026-12-18T19:59:30",
+   "lat": 37.6360171,
+   "lon": -122.0844884,
+   "place": "address",
+   "address": "26851 Eldridge Ave",
+   "note": "number on house, next to 26804 Eldridge"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-62.jpg",
+   "taken": "2026-12-18T20:05:43",
+   "lat": 37.651605,
+   "lon": -122.065433,
+   "place": "pin",
+   "note": "Lee 12/18: same spot as photo 63 (camera GPS had put it on Mission Blvd)"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-63.jpg",
+   "taken": "2026-12-18T20:06:33",
+   "lat": 37.651605,
+   "lon": -122.065433,
+   "place": "gps"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-64.jpg",
+   "taken": "2026-12-18T20:08:23",
+   "address": "25804 Spring Dr",
+   "lat": 37.6543103,
+   "lon": -122.0661172,
+   "place": "address"
+  },
+  {
+   "file": "2026-12-18-hayward-christmas-lights-65.jpg",
+   "taken": "2026-12-18T20:11:39",
+   "lat": 37.652947,
+   "lon": -122.067365,
+   "place": "gps"
+  }
+ ]
+}
