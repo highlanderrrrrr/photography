@@ -1,0 +1,53 @@
+/* ============================================================
+   Type (2026-12-24)
+   Barlow Condensed: the name, the menu and all titles.
+   Instrument Sans: sentences and small text.
+   Loaded after style.css. The Hayward Christmas Lights page does
+   not load this file, so it keeps its own look.
+   ============================================================ */
+
+:root {
+  --title: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --font: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sans: var(--font);
+}
+
+body { font-size: 16px; }
+
+.name, nav, .page-title, .lede, .collection-name, .more-row span,
+.signoff span, .outing-row h2, .outing-head h1, .o-cover h1 { font-family: var(--title); }
+
+.name { font-size: 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+nav { font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.page-title { font-size: 42px; font-weight: 500; }
+.lede { font-size: clamp(38px, 3.8vw, 56px); font-weight: 500; line-height: 1.05; letter-spacing: 0; }
+.collection-name { font-size: clamp(23px, 1.8vw + 6px, 36px); font-weight: 500; }
+.more-row span { font-size: 21px; font-weight: 500; }
+.signoff span { font-size: 22px; }
+.outing-row h2 { font-size: clamp(27px, 1.6vw + 13px, 40px); font-weight: 500; line-height: 1.1; }
+.outing-head h1, .o-cover h1 { font-weight: 500; }
+
+.body { font-size: 17px; }
+.email { font-size: clamp(20px, 1.8vw, 27px); }
+.based { margin-top: 36px; }
+.outing-row p.lead { font-size: clamp(16px, 0.3vw + 12px, 18px); }
+.o-dek { font-size: clamp(17px, 0.8vw + 9px, 20px); max-width: 44ch; }
+.o-facts dd { font-size: 15px; }
+.o-body p { font-size: clamp(16px, 0.4vw + 12px, 20px); line-height: 1.65; }
+.lb-caption { font-size: 16px; }
+.closing a { white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.closing a:hover { text-decoration-thickness: 2px; }
+
+@media (max-width: 700px) {
+  .name { font-size: 28px; }
+  nav { font-size: 17px; letter-spacing: 0.04em; gap: 10px 15px; }
+  .page-title { font-size: 34px; }
+  .collection-name { font-size: 23px; }
+  .lb-caption { font-size: 15px; }
+}
+
+/* Small phones: keep all five menu links on one line */
+@media (max-width: 385px) {
+  nav { font-size: 15.5px; letter-spacing: 0.03em; gap: 10px 12px; }
+}

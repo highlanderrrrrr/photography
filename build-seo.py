@@ -40,9 +40,9 @@ SITE = "https://leesagi.com"
 NAME = "Lee Sagi"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TODAY = date.today().isoformat()
-ABOUT = ("I photograph what I run into. Backcountry tracks and desert camps, the streets near home, "
-         "people I know, and more. No rime or reason, just photos I like.")
-FACTS = "Based in the East Bay, California. Shoots on a Nikon Z5 II. Mostly black and white, street."
+ABOUT = ("A photographer? You decide. "
+         "Street, portraits, and whatever else gets in front of a trigger-happy shutter finger.")
+FACTS = "Based in the East Bay, California."
 # Social links: Instagram and Threads only (2026-11-11)
 SAME_AS = [
     "https://www.instagram.com/btbw666/",
@@ -97,22 +97,23 @@ person = {"@type": "Person", "@id": f"{SITE}/#lee", "name": NAME, "url": f"{SITE
 PAGE_CSS = """
 :root{--bg:#000;--fg:#f2f1ee;--muted:#8f8d89;--line:#222}
 *{box-sizing:border-box}html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-size:18px;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.5}
 a{color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:28px max(20px,env(safe-area-inset-right)) 64px max(20px,env(safe-area-inset-left))}
 header{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:baseline;margin-bottom:48px}
-header .name{font-size:22px;text-decoration:none}
-nav{display:flex;flex-wrap:wrap;gap:18px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px}
+header .name{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:500;font-size:28px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:18px;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:17px;letter-spacing:.06em;text-transform:uppercase}
 nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--fg)}
-h1{font-weight:400;font-size:clamp(30px,5vw,44px);margin:0 0 8px}
+h1{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:500;font-size:clamp(34px,5.4vw,50px);margin:0 0 8px}
 .intro{color:var(--muted);margin:0 0 40px;font-size:16px}
 figure{margin:0 0 56px}
 figure img{display:block;width:100%;height:auto;max-height:88vh;object-fit:contain;background:#0a0a0a}
 figcaption{margin-top:12px;font-size:17px}
 figcaption b{font-weight:600}
-.more{border-top:1px solid var(--line);padding-top:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;color:var(--muted)}
+.more{border-top:1px solid var(--line);padding-top:24px;font-size:14px;color:var(--muted)}
 .more a{margin-right:16px}
 footer{margin-top:48px;color:var(--muted);font-size:14px}
+@media (max-width:480px){nav{gap:12px;font-size:15.5px;letter-spacing:.03em}}
 """
 
 for i, a in enumerate(albums):
@@ -156,16 +157,14 @@ for i, a in enumerate(albums):
 <meta property="og:image" content="{SITE}{esc(img_url(folder, cover))}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link href="/fonts/fonts.css?v=1" rel="stylesheet">
 <style>{PAGE_CSS}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
 <div class="wrap">
 <header><a class="name" href="/">{NAME}</a>
-<nav aria-label="Main"><a href="/">Work</a><a href="/#collections">Collections</a><a href="/outings/">Outings</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav></header>
+<nav aria-label="Main"><a href="/#collections">Collections</a><a href="/outings/">Outings</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav></header>
 <main>
 <h1>{esc(title)}</h1>
 <p class="intro">{len(a['photos'])} photographs. <a href="/#album/{folder}">Open in the full-screen viewer</a></p>
@@ -312,10 +311,9 @@ def outing_shell(title, desc, url, image, ld, main, extra_body=""):
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{SITE}{esc(image)}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="/fonts/fonts.css?v=1" rel="stylesheet">
   <link rel="stylesheet" href="/style.css?v={css_v}">
+  <link rel="stylesheet" href="/type.css?v=2">
   <script src="https://cdn.jsdelivr.net/npm/exifr/dist/full.umd.js"></script>
   <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
