@@ -403,13 +403,20 @@ function layoutStrips(container) {
     }
   }
   const rows = [];
-  for (let j = n; j > 0; j = cut[j]) rows.unshift([cut[j], j]);
+  // Main page (2026-12-24): always 3 photos per row, so the order in albums.json decides
+  // the rows; only the last row can hold fewer, and it's never taller than the row above.
+  const three = wide && container === homeStrips;
+  if (three) for (let i = 0; i < n; i += 3) rows.push([i, Math.min(i + 3, n)]);
+  else for (let j = n; j > 0; j = cut[j]) rows.unshift([cut[j], j]);
 
   const dpr = window.devicePixelRatio || 1;
+  let above = 0;
   rows.forEach(([i, j]) => {
     let sum = 0;
     for (let x = i; x < j; x++) sum += ar[x];
-    const h = (W - gap * (j - i - 1)) / sum;
+    let h = (W - gap * (j - i - 1)) / sum;
+    if (three && j - i < 3 && above) h = Math.min(h, above);
+    above = h;
     for (let x = i; x < j; x++) {
       const w = ar[x] * h;
       tiles[x].style.width = w + 'px';
