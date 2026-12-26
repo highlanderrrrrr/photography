@@ -10,9 +10,9 @@ frames: ~150
 photos:
 outings/hayward-places-we-drive-past/2026-12-23-hayward-interesting-spots-01.jpg | Cloud Machine
 outings/hayward-places-we-drive-past/2026-12-23-hayward-interesting-spots-04.jpg | House on the Marsh
-outings/hayward-places-we-drive-past/2026-12-23-hayward-interesting-spots-10.jpg | Doubled
+land-and-sky/2026-12-23-hayward-interesting-spots-10.jpg
 outings/hayward-places-we-drive-past/2026-12-23-hayward-interesting-spots-17.jpg | Interpretive Center - Open to interpretation.
-outings/hayward-places-we-drive-past/2026-12-23-hayward-interesting-spots-18.jpg | Hidden Crossing
+land-and-sky/2026-12-23-hayward-interesting-spots-18.jpg
 outings/hayward-places-we-drive-past/2026-12-23-hayward-interesting-spots-19.jpg | Two on the Water
 outings/hayward-places-we-drive-past/2026-12-23-hayward-interesting-spots-22.jpg | Two Days to Go - December 23, and he was still at the shop.
 outings/hayward-places-we-drive-past/2026-12-23-hayward-interesting-spots-24.jpg | High Noon
